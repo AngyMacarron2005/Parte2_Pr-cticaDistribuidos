@@ -1,11 +1,9 @@
 from xmlrpc.server import SimpleXMLRPCServer
 
-# Persistencia en memoria: lista para los últimos 5 cálculos
 registro_historial = []
 
 def calcular_imc(peso, altura):
     """Calcula el IMC y clasifica el resultado con manejo de errores."""
-    # Validación de errores solicitada
     if peso <= 0 or altura <= 0:
         return "Error: El peso y la altura deben ser valores positivos mayores a cero."
     
@@ -39,7 +37,6 @@ def historial():
         return "El historial está vacío."
     return registro_historial
 
-# Configuración del servidor
 server = SimpleXMLRPCServer(("localhost", 8080), logRequests=True)
 server.register_function(calcular_imc, "calcular_imc")
 server.register_function(historial, "historial")

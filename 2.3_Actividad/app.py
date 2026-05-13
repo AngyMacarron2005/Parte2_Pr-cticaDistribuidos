@@ -2,30 +2,24 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import Dict
 
-# Inicializamos la aplicación FastAPI
 app = FastAPI(title="API REST de Tareas (TODO List)")
 
-# Modelo de validación de datos para cuando el cliente envíe un POST
 class TareaCreate(BaseModel):
     titulo: str
     descripcion: str
 
-# Base de datos en memoria (Diccionario)
-# Estructura: { id_tarea: { "id": 1, "titulo": "...", "descripcion": "...", "estado": "..." } }
 tareas_db: Dict[int, dict] = {}
 contador_id = 1
 
 @app.get("/tareas")
 def obtener_tareas():
     """Retorna lista de todas las tareas en JSON."""
-    # Retornamos solo los valores del diccionario como una lista
     return list(tareas_db.values())
 
 @app.get("/tareas/{id}")
 def obtener_tarea(id: int):
     """Retorna una tarea por ID, o 404 si no existe."""
     if id not in tareas_db:
-        # FastAPI maneja automáticamente el retorno del JSON con el código de error
         raise HTTPException(status_code=404, detail=f"Error 404: La tarea con ID {id} no existe.")
     return tareas_db[id]
 
@@ -37,7 +31,7 @@ def crear_tarea(tarea: TareaCreate):
         "id": contador_id,
         "titulo": tarea.titulo,
         "descripcion": tarea.descripcion,
-        "estado": "pendiente" # Estado inicial por defecto
+        "estado": "pendiente" 
     }
     tareas_db[contador_id] = nueva_tarea
     contador_id += 1

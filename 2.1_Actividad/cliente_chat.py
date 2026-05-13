@@ -14,7 +14,6 @@ def recibir_mensajes(sock):
                 break
             print(f"\n{datos.decode('utf-8')}")
         except:
-            # Si el socket se cierra o hay error, salimos del hilo
             break
 
 def iniciar_cliente():
@@ -23,12 +22,10 @@ def iniciar_cliente():
         cliente.connect((HOST, PORT))
         print("Conectado al servidor. Escribe tu mensaje (o 'SALIR' para salir).")
         
-        # Iniciar el hilo que escucha mensajes del servidor
         hilo_escucha = threading.Thread(target=recibir_mensajes, args=(cliente,))
-        hilo_escucha.daemon = True # El hilo muere si el programa principal muere
+        hilo_escucha.daemon = True
         hilo_escucha.start()
 
-        # El hilo principal se encarga de leer lo que escribes y enviarlo
         while True:
             mensaje = input("")
             if mensaje:
